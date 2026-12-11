@@ -24,7 +24,6 @@
                 "description": "Log Analytics Workspace Name."
             }
         }
-       
     },
     "variables": {
         "deploymentStorageContainerName": "anyrunsentineldeploymentcontainer",
@@ -40,7 +39,7 @@
             "properties": {
                 "Application_Type": "web",
                 "ApplicationId": "[parameters('FunctionAppName')]",
-                "WorkspaceResourceId": "[concat('/subscriptions/', subscription().subscriptionId, '/resourceGroups/', resourceGroup().name, '/providers/Microsoft.OperationalInsights/workspaces/', parameters('LogAnalyticsWorkspaceName'))]"
+                "WorkspaceResourceId": "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('LogAnalyticsWorkspaceName'))]"
             }
         },
         {
@@ -151,7 +150,7 @@
             "scope": "[concat('Microsoft.Storage/storageAccounts', '/', parameters('AzureStorageAccountName'))]",
             "properties": {
                 "roleDefinitionId": "[resourceId('Microsoft.Authorization/roleDefinitions', variables('storageRoleDefinitionId'))]",
-                "principalId": "[reference(resourceId('Microsoft.Web/sites', parameters('FunctionAppName')), '2024-11-01', 'Full').identity.principalId]"
+                "principalId": "[reference(resourceId('Microsoft.Web/sites', parameters('FunctionAppName')), '2025-05-01', 'Full').identity.principalId]"
             },
             "dependsOn": [
                 "[resourceId('Microsoft.Storage/storageAccounts', parameters('AzureStorageAccountName'))]",
@@ -182,7 +181,7 @@
                 "WaitSection"
             ],
             "properties": {
-                "packageUri": "https://github.com/rollehfoh/anyrun-sentinel-testdeploy/raw/refs/heads/main/Playbooks/Sentinel-FA/Sentinel-FA.zip",
+                "packageUri": "https://github.com/Azure/Azure-Sentinel/raw/refs/heads/master/Solutions/ANYRUN/Playbooks/Sentinel-FA/Sentinel-FA.zip",
                 "remoteBuild": true
             }
         },
