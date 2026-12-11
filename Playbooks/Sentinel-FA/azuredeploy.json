@@ -181,7 +181,7 @@
                 "WaitSection"
             ],
             "properties": {
-                "packageUri": "https://github.com/Azure/Azure-Sentinel/raw/refs/heads/master/Solutions/ANYRUN/Playbooks/Sentinel-FA/Sentinel-FA.zip",
+                "packageUri": "https://github.com/rollehfoh/anyrun-sentinel-testdeploy/raw/refs/heads/main/Playbooks/Sentinel-FA/Sentinel-FA.zip",
                 "remoteBuild": true
             }
         },
